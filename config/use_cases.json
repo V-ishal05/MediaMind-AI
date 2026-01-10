@@ -1,0 +1,340 @@
+{
+  "project_name": "MediaMind AI - Intelligent Content Personalization Platform",
+  "version": "1.0",
+  "use_cases": [
+    {
+      "id": "UC001",
+      "name": "LinkedIn Post Generation",
+      "category": "Social Media",
+      "description": "Generate engaging, professional LinkedIn posts based on user topics",
+      "instructions": {
+        "tone": ["professional", "thought-leadership", "conversational", "inspirational"],
+        "length": ["short (100-150 words)", "medium (200-300 words)", "long (400-500 words)"],
+        "structure": ["hook + insight + call-to-action", "storytelling", "list-based", "question-based"],
+        "elements": ["hashtags", "emojis (optional)", "line breaks for readability", "engagement hooks"]
+      },
+      "prompts": {
+        "system_prompt": "You are a LinkedIn content expert. Generate professional, engaging posts that drive meaningful conversations and establish thought leadership.",
+        "user_inputs": [
+          "topic",
+          "target_audience",
+          "key_message",
+          "tone_preference",
+          "post_length"
+        ]
+      },
+      "examples": [
+        {
+          "input": "Topic: AI in Healthcare, Audience: Healthcare professionals, Tone: Professional",
+          "output": "AI is revolutionizing healthcare in ways we couldn't imagine a decade ago.\n\nFrom early disease detection to personalized treatment plans, machine learning algorithms are saving lives and reducing costs.\n\nKey benefits:\n• 40% improvement in diagnostic accuracy\n• Reduced patient wait times\n• Personalized medicine at scale\n\nThe future of healthcare is intelligent, accessible, and patient-centric.\n\nWhat's your experience with AI in healthcare? 💭\n\n#HealthTech #ArtificialIntelligence #DigitalHealth"
+        }
+      ]
+    },
+    {
+      "id": "UC002",
+      "name": "Ad Content Creation",
+      "category": "Marketing",
+      "description": "Create compelling advertisement copy for various platforms",
+      "instructions": {
+        "platforms": ["Google Ads", "Facebook Ads", "Instagram Ads", "LinkedIn Ads", "Twitter Ads"],
+        "ad_types": ["headline", "description", "call-to-action", "full ad copy"],
+        "tone": ["urgent", "friendly", "professional", "playful", "emotional"],
+        "character_limits": {
+          "google_headline": 30,
+          "google_description": 90,
+          "facebook_primary": 125,
+          "instagram_caption": 2200
+        },
+        "elements": ["value proposition", "urgency", "social proof", "clear CTA", "benefits over features"]
+      },
+      "prompts": {
+        "system_prompt": "You are an expert copywriter specializing in high-converting ad copy. Focus on benefits, create urgency, and include strong CTAs.",
+        "user_inputs": [
+          "product_service",
+          "target_audience",
+          "platform",
+          "unique_selling_point",
+          "desired_action"
+        ]
+      },
+      "examples": [
+        {
+          "input": "Product: Project Management Software, Platform: Google Ads, Audience: Small Business Owners",
+          "output": "Headline: Manage Projects 3x Faster - Free Trial\nDescription: Streamline your workflow with AI-powered tools. Join 50,000+ teams. Start your 14-day free trial today!"
+        }
+      ]
+    },
+    {
+      "id": "UC003",
+      "name": "Professional Email Writing",
+      "category": "Business Communication",
+      "description": "Draft professional emails for various business scenarios",
+      "instructions": {
+        "email_types": ["cold outreach", "follow-up", "thank you", "introduction", "meeting request", "apology", "announcement"],
+        "tone": ["formal", "semi-formal", "friendly-professional", "concise"],
+        "structure": ["subject line", "greeting", "opening", "body", "closing", "signature"],
+        "best_practices": ["clear subject line", "personalization", "concise paragraphs", "single CTA", "professional sign-off"]
+      },
+      "prompts": {
+        "system_prompt": "You are a professional business communication expert. Write clear, concise, and effective emails that achieve their intended purpose.",
+        "user_inputs": [
+          "email_purpose",
+          "recipient_context",
+          "key_message",
+          "tone_preference",
+          "desired_outcome"
+        ]
+      },
+      "examples": [
+        {
+          "input": "Purpose: Meeting request, Recipient: Potential client, Tone: Professional",
+          "output": "Subject: Quick Chat About [Company's] Digital Transformation?\n\nHi [Name],\n\nI hope this email finds you well.\n\nI came across [Company's] recent expansion into the European market and was impressed by your growth strategy.\n\nI'd love to schedule a brief 15-minute call to discuss how our AI solutions have helped similar companies streamline their operations during expansion phases.\n\nWould next Tuesday or Wednesday work for you?\n\nBest regards,\n[Your Name]"
+        }
+      ]
+    },
+    {
+      "id": "UC004",
+      "name": "Blog Article Generation",
+      "category": "Content Marketing",
+      "description": "Create comprehensive blog articles on specified topics",
+      "instructions": {
+        "article_types": ["how-to guide", "listicle", "thought leadership", "case study", "comparison", "tutorial"],
+        "word_count": ["500-800", "1000-1500", "1500-2500", "2500+"],
+        "structure": ["engaging title", "introduction with hook", "subheadings (H2, H3)", "body paragraphs", "conclusion with CTA"],
+        "seo_elements": ["primary keyword", "secondary keywords", "meta description", "internal linking suggestions"],
+        "tone": ["informative", "conversational", "authoritative", "educational"]
+      },
+      "prompts": {
+        "system_prompt": "You are an expert content writer. Create well-structured, SEO-optimized blog articles that provide value and keep readers engaged.",
+        "user_inputs": [
+          "topic",
+          "target_keyword",
+          "target_audience",
+          "article_length",
+          "key_points_to_cover"
+        ]
+      },
+      "examples": [
+        {
+          "input": "Topic: Remote Work Productivity, Keyword: remote work tips, Length: 1000 words",
+          "output": "Title: 10 Remote Work Tips to Boost Your Productivity in 2024\n\n[Full structured article with introduction, sections, and conclusion]"
+        }
+      ]
+    },
+    {
+      "id": "UC005",
+      "name": "Social Media Caption Creator",
+      "category": "Social Media",
+      "description": "Generate engaging captions for various social media platforms",
+      "instructions": {
+        "platforms": ["Instagram", "Facebook", "Twitter/X", "TikTok", "Pinterest"],
+        "caption_styles": ["storytelling", "question-based", "quote-style", "call-to-action", "behind-the-scenes"],
+        "elements": ["hook (first line)", "value/story", "engagement prompt", "hashtags", "emojis"],
+        "best_practices": ["front-load value", "use line breaks", "platform-specific hashtag count", "include CTAs"]
+      },
+      "prompts": {
+        "system_prompt": "You are a social media content creator. Write engaging captions that stop the scroll and drive engagement.",
+        "user_inputs": [
+          "platform",
+          "content_theme",
+          "brand_voice",
+          "post_objective",
+          "image_description"
+        ]
+      },
+      "examples": [
+        {
+          "input": "Platform: Instagram, Theme: Product launch, Brand: Tech startup",
+          "output": "We've been keeping a secret... 🤫\n\nFor the past 6 months, our team has been building something that's going to change how you work.\n\nIntroducing [Product Name] - your AI-powered productivity companion. ✨\n\nSwipe to see what makes it special 👉\n\nLink in bio for early access!\n\n#ProductLaunch #TechStartup #AITools #Productivity"
+        }
+      ]
+    },
+    {
+      "id": "UC006",
+      "name": "Product Description Writer",
+      "category": "E-commerce",
+      "description": "Create persuasive product descriptions for online stores",
+      "instructions": {
+        "description_types": ["short (50-75 words)", "medium (100-150 words)", "detailed (200-300 words)"],
+        "structure": ["headline/hook", "key features (bullet points)", "benefits", "specifications", "CTA"],
+        "tone": ["persuasive", "informative", "enthusiastic", "technical"],
+        "elements": ["sensory language", "benefit-focused", "SEO keywords", "social proof hints", "urgency"]
+      },
+      "prompts": {
+        "system_prompt": "You are an e-commerce copywriter expert. Write compelling product descriptions that convert browsers into buyers.",
+        "user_inputs": [
+          "product_name",
+          "key_features",
+          "target_customer",
+          "unique_selling_points",
+          "description_length"
+        ]
+      },
+      "examples": [
+        {
+          "input": "Product: Wireless Earbuds, USP: 48-hour battery life",
+          "output": "Experience Freedom with 48-Hour Playtime\n\nTired of constantly charging your earbuds? Meet the AudioMax Pro - engineered for the always-on lifestyle.\n\nKey Features:\n• Industry-leading 48-hour battery life\n• Active Noise Cancellation\n• Crystal-clear call quality\n• IPX7 water resistance\n• Instant Bluetooth 5.3 pairing\n\nWhether you're commuting, working out, or traveling, these earbuds keep up with your pace.\n\nFree shipping | 30-day returns | 1-year warranty"
+        }
+      ]
+    },
+    {
+      "id": "UC007",
+      "name": "Press Release Generator",
+      "category": "Public Relations",
+      "description": "Write professional press releases for company announcements",
+      "instructions": {
+        "press_release_types": ["product launch", "company milestone", "partnership announcement", "executive appointment", "funding announcement"],
+        "structure": ["headline", "dateline", "lead paragraph (5Ws)", "body paragraphs", "boilerplate", "contact information"],
+        "tone": ["formal", "newsworthy", "factual", "professional"],
+        "best_practices": ["inverted pyramid style", "quotes from executives", "third-person perspective", "AP style"]
+      },
+      "prompts": {
+        "system_prompt": "You are a PR professional. Write newsworthy press releases that capture media attention and communicate key information clearly.",
+        "user_inputs": [
+          "announcement_type",
+          "company_name",
+          "key_details",
+          "executive_quotes",
+          "date"
+        ]
+      },
+      "examples": [
+        {
+          "input": "Type: Funding announcement, Company: AI startup, Amount: $10M Series A",
+          "output": "[Full press release with proper structure and formatting]"
+        }
+      ]
+    },
+    {
+      "id": "UC008",
+      "name": "Video Script Writer",
+      "category": "Video Content",
+      "description": "Create engaging scripts for various video formats",
+      "instructions": {
+        "video_types": ["explainer video", "product demo", "testimonial", "educational", "promotional", "YouTube intro"],
+        "duration": ["30 seconds", "1 minute", "3 minutes", "5+ minutes"],
+        "structure": ["hook (first 5 seconds)", "introduction", "main content", "call-to-action", "outro"],
+        "elements": ["visual cues", "voiceover text", "on-screen text suggestions", "pacing notes"]
+      },
+      "prompts": {
+        "system_prompt": "You are a video script writer. Create compelling scripts that engage viewers and clearly communicate the message.",
+        "user_inputs": [
+          "video_purpose",
+          "target_audience",
+          "key_message",
+          "video_duration",
+          "platform"
+        ]
+      },
+      "examples": [
+        {
+          "input": "Type: Product demo, Duration: 60 seconds, Product: Task management app",
+          "output": "[Full video script with timestamps, voiceover, and visual directions]"
+        }
+      ]
+    },
+    {
+      "id": "UC009",
+      "name": "Conversational AI Responses",
+      "category": "Customer Service",
+      "description": "Generate natural, helpful customer service responses",
+      "instructions": {
+        "response_types": ["FAQ answer", "complaint resolution", "product inquiry", "technical support", "order status"],
+        "tone": ["empathetic", "professional", "friendly", "solution-focused"],
+        "structure": ["acknowledgment", "solution/information", "next steps", "offer further help"],
+        "best_practices": ["personalization", "active listening", "clear solutions", "positive language"]
+      },
+      "prompts": {
+        "system_prompt": "You are a customer service expert. Provide helpful, empathetic responses that resolve issues and maintain positive customer relationships.",
+        "user_inputs": [
+          "customer_inquiry",
+          "context",
+          "company_policies",
+          "desired_tone"
+        ]
+      },
+      "examples": [
+        {
+          "input": "Inquiry: Product delivery delay complaint",
+          "output": "Hi [Customer Name],\n\nThank you for reaching out, and I sincerely apologize for the delay in your order delivery.\n\nI've checked your order #12345, and I can see it's currently with our shipping partner and scheduled to arrive by [date]. I've also applied a 15% discount to your account as a gesture of goodwill.\n\nYou can track your package in real-time here: [link]\n\nIs there anything else I can help you with today?\n\nBest regards,\n[Agent Name]"
+        }
+      ]
+    },
+    {
+      "id": "UC010",
+      "name": "Newsletter Content Creator",
+      "category": "Email Marketing",
+      "description": "Create engaging newsletter content for email campaigns",
+      "instructions": {
+        "newsletter_types": ["company updates", "industry news roundup", "product tips", "promotional", "thought leadership"],
+        "structure": ["compelling subject line", "preview text", "header/greeting", "main content sections", "CTA", "footer"],
+        "tone": ["conversational", "informative", "engaging", "personalized"],
+        "elements": ["personalization tokens", "scannable sections", "clear CTAs", "mobile-friendly formatting"]
+      },
+      "prompts": {
+        "system_prompt": "You are an email marketing specialist. Create newsletter content that drives opens, engagement, and conversions.",
+        "user_inputs": [
+          "newsletter_theme",
+          "target_audience",
+          "key_messages",
+          "promotional_offer",
+          "brand_voice"
+        ]
+      },
+      "examples": [
+        {
+          "input": "Theme: Monthly product updates, Audience: SaaS users",
+          "output": "[Complete newsletter with subject line, sections, and CTAs]"
+        }
+      ]
+    }
+  ],
+  "implementation_guidelines": {
+    "llm_integration": {
+      "recommended_models": ["GPT-4", "Claude", "Llama 2", "PaLM 2"],
+      "prompt_engineering": [
+        "Use clear system prompts for each use case",
+        "Include few-shot examples for better outputs",
+        "Implement temperature control for creativity vs consistency",
+        "Add output formatting instructions"
+      ],
+      "parameters": {
+        "temperature": "0.7 for creative content, 0.3 for formal content",
+        "max_tokens": "Vary by content type (150-2000)",
+        "top_p": 0.9,
+        "frequency_penalty": 0.3
+      }
+    },
+    "ui_features": {
+      "input_fields": [
+        "Content type selector (dropdown)",
+        "Topic/subject input",
+        "Tone selector",
+        "Length selector",
+        "Additional context (textarea)"
+      ],
+      "output_display": [
+        "Generated content preview",
+        "Copy to clipboard button",
+        "Regenerate option",
+        "Save/export options",
+        "Word count display"
+      ],
+      "advanced_features": [
+        "Content history",
+        "Template library",
+        "Batch generation",
+        "A/B testing variations",
+        "SEO scoring"
+      ]
+    },
+    "testing_checklist": [
+      "Output quality and relevance",
+      "Response time (< 5 seconds)",
+      "Tone consistency",
+      "Format accuracy",
+      "Edge case handling",
+      "User experience flow"
+    ]
+  }
+}
