@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediaMind AI - Profile</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-brain"></i> MediaMind</h2>
+        </div>
+        
+        <nav class="sidebar-menu">
+            <a href="home.html" class="menu-item">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="menu-item" onclick="openTask('CODE')">
+                <i class="fas fa-code"></i>
+                <span>Code Generation</span>
+            </a>
+            <a href="#" class="menu-item" onclick="openTask('EMAIL')">
+                <i class="fas fa-envelope"></i>
+                <span>Email Assistant</span>
+            </a>
+            <a href="#" class="menu-item" onclick="openTask('SUMMARIZE')">
+                <i class="fas fa-file-alt"></i>
+                <span>Text Summarization</span>
+            </a>
+            <a href="#" class="menu-item" onclick="openTask('LINKEDIN')">
+                <i class="fab fa-linkedin"></i>
+                <span>LinkedIn Posts</span>
+            </a>
+            <a href="history.html" class="menu-item">
+                <i class="fas fa-history"></i>
+                <span>History</span>
+            </a>
+            <a href="profile.html" class="menu-item active">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="user-avatar" id="userAvatar"></div>
+            <div>
+                <div class="user-name" id="userName"></div>
+                <button onclick="logout()" class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navigation -->
+        <div class="top-nav">
+            <h1>Your Profile</h1>
+        </div>
+
+        <!-- Profile Container -->
+        <div class="profile-container">
+            <!-- Profile Sidebar -->
+            <div class="profile-sidebar">
+                <div class="profile-avatar" id="profileAvatar">J</div>
+                <h2 class="profile-name" id="profileNameDisplay">John Doe</h2>
+                <p class="profile-email" id="profileEmail">john@example.com</p>
+                
+                <div class="profile-stats" id="profileStats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalTasks">0</div>
+                        <div class="stat-label">Total Tasks</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="taskTypes">0</div>
+                        <div class="stat-label">Task Types</div>
+                    </div>
+                </div>
+                
+                <div class="mb-20">
+                    <h4>Member Since</h4>
+                    <p id="memberSince">Loading...</p>
+                </div>
+            </div>
+
+            <!-- Profile Form -->
+            <div class="profile-form">
+                <h2>Edit Profile</h2>
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label for="profileName">Full Name</label>
+                        <input type="text" id="profileName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profileBio">Bio</label>
+                        <textarea id="profileBio" rows="4" placeholder="Tell us about yourself..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profileExpertise">Areas of Expertise</label>
+                        <input type="text" id="profileExpertise" placeholder="e.g., Web Development, Marketing, Data Analysis">
+                    </div>
+                    
+                    <div class="form-row">
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                            <i class="fas fa-undo"></i> Reset
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Account Settings -->
+                <div class="mt-30">
+                    <h3>Account Settings</h3>
+                    <div class="card mt-20">
+                        <div class="form-group">
+                            <label>Change Password</label>
+                            <input type="password" id="currentPassword" placeholder="Current Password">
+                            <input type="password" id="newPassword" placeholder="New Password" class="mt-10">
+                            <input type="password" id="confirmPassword" placeholder="Confirm New Password" class="mt-10">
+                            <button class="btn btn-outline mt-10">
+                                <i class="fas fa-key"></i> Update Password
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../script.js"></script>
+    <script>
+        // Load user profile on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUserProfile();
+            loadProfileData();
+        });
+
+        async function loadProfileData() {
+            try {
+                const response = await fetch('/api/profile', {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Failed to load profile');
+                }
+                
+                const profile = await response.json();
+                
+                // Update form fields
+                document.getElementById('profileName').value = profile.name || '';
+                document.getElementById('profileBio').value = profile.bio || '';
+                document.getElementById('profileExpertise').value = profile.expertise || '';
+                
+                // Update display
+                document.getElementById('profileNameDisplay').textContent = profile.name;
+                document.getElementById('profileEmail').textContent = profile.email;
+                document.getElementById('profileAvatar').textContent = profile.name?.charAt(0) || 'U';
+                
+                // Update stats
+                if (profile.stats) {
+                    document.getElementById('totalTasks').textContent = profile.stats.total_tasks || 0;
+                    document.getElementById('taskTypes').textContent = profile.stats.task_types || 0;
+                }
+                
+                // Update member since
+                if (profile.created_at) {
+                    const date = new Date(profile.created_at).toLocaleDateString();
+                    document.getElementById('memberSince').textContent = date;
+                }
+                
+            } catch (error) {
+                console.error('Error loading profile:', error);
+            }
+        }
+
+        async function handleProfileSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('profileName').value;
+            const bio = document.getElementById('profileBio').value;
+            const expertise = document.getElementById('profileExpertise').value;
+            
+            try {
+                const response = await fetch('/api/profile', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify({ name, bio, expertise })
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Failed to update profile');
+                }
+                
+                alert('Profile updated successfully!');
+                loadProfileData();
+                
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        function resetForm() {
+            loadProfileData();
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '../index.html';
+        }
+
+        // Attach form submit handler
+        document.getElementById('profileForm').addEventListener('submit', handleProfileSubmit);
+    </script>
+</body>
+</html>

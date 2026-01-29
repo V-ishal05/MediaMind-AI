@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediaMind AI - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: #667eea;
+        }
+        
+        .logo h1 {
+            font-size: 2rem;
+            color: #333;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .tool-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .tool-header i {
+            font-size: 2rem;
+            color: #667eea;
+        }
+        
+        .tool-header h3 {
+            color: #333;
+            font-size: 1.3rem;
+        }
+        
+        .tool-card p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .modal-header i {
+            font-size: 2rem;
+            color: #667eea;
+        }
+        
+        .modal-header h2 {
+            color: #333;
+            font-size: 1.8rem;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        /* Output Styles */
+        .output-container {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .output-header h3 {
+            color: #333;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .output-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .output-content {
+            background: none;
+            border-radius: 10px;
+            padding: 25px;
+            line-height: 1.6;
+            max-height: 500px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        
+        .output-content pre {
+            background: #2d2d2d;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        
+        .output-content code {
+            background: none;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .output-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .output-content::-webkit-scrollbar-track {
+            background: none;
+            border-radius: 4px;
+        }
+        
+        .output-content::-webkit-scrollbar-thumb {
+            background: none;
+            border-radius: 4px;
+        }
+        
+        /* Loading State */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .top-actions {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        display: flex;
+        gap: 10px;
+        }
+
+        .top-actions button {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 6px;
+        background-color: #4f46e5;
+        color: white;
+        cursor: pointer;
+        font-size: 14px;
+        }
+
+        .top-actions button:hover {
+        background-color: #3730a3;
+        }
+
+        .image-result {
+            margin-top: 20px;
+            text-align: center;
+            }
+
+        .image-result img {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            }
+
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+        <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header style="display:flex; justify-content:space-between; align-items:center;">
+  
+  <!-- LEFT: LOGO -->
+  <div class="logo">
+    <i class="fas fa-brain"></i>
+    <h1>MediaMind AI</h1>
+  </div>
+
+  <!-- RIGHT: HISTORY & LOGOUT BUTTONS -->
+<div class="header-actions">
+  <button class="btn-outline" onclick="window.location.href='/history'">
+    <i class="fas fa-history"></i> History
+  </button>
+
+  <button class="btn-outline logout-btn" onclick="window.location.href='/'">
+    <i class="fas fa-sign-out-alt"></i> Logout
+  </button>
+</div>
+
+
+
+
+</header>
+
+
+        <div class="tools-grid">
+            <div class="tool-card" onclick="openPromptModal('CODE')">
+                <div class="tool-header">
+                    <i class="fas fa-code"></i>
+                    <h3>Code Generation</h3>
+                </div>
+                <p>Generate clean, secure code with modern patterns and best practices.</p>
+                <button class="btn">Start Coding</button>
+            </div>
+
+            <div class="tool-card" onclick="openPromptModal('EMAIL')">
+                <div class="tool-header">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email Assistant</h3>
+                </div>
+                <p>Create professional emails with tone-aware drafting for any situation.</p>
+                <button class="btn">Write Email</button>
+            </div>
+
+            <div class="tool-card" onclick="openPromptModal('SUMMARIZE')">
+                <div class="tool-header">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>Text Summarization</h3>
+                </div>
+                <p>Extract key takeaways and create concise summaries from any text.</p>
+                <button class="btn">Summarize Text</button>
+            </div>
+
+            <div class="tool-card" onclick="openPromptModal('LINKEDIN')">
+                <div class="tool-header">
+                    <i class="fab fa-linkedin"></i>
+                    <h3>LinkedIn Posts</h3>
+                </div>
+                <p>Create engagement-optimized LinkedIn posts with hashtags and CTA.</p>
+                <button class="btn">Create Caption</button>
+            </div>
+
+            <div class="tool-card" onclick="openPromptModal('IMAGE')">
+                <div class="tool-header">
+                    <i class="fas fa-image"></i>
+                    <h3>Image Generation</h3>
+                </div>
+                <p>Generate images from text prompts</p>
+                <button class="btn">Create Image</button>
+            </div>
+        </div>
+
+        <div id="loadingIndicator" class="loading">
+            <div class="spinner"></div>
+            <p>Generating content...</p>
+        </div>
+
+        <div id="outputContainer" class="output-container">
+            <div class="output-header">
+                <h3><i class="fas fa-robot"></i> Generated Output</h3>
+                <div class="output-actions">
+                    <button class="btn-outline" onclick="copyOutput()">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+
+                    <button class="btn-outline" onclick="clearOutput()">
+                        <i class="fas fa-trash"></i> Clear
+                    </button>
+
+                </div>
+            </div>
+            <div id="outputContent" class="output-content"></div>
+        </div>
+    </div>
+
+    <!-- Prompt Modal -->
+    <div id="promptModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i id="modalIcon" class="fas fa-code"></i>
+                <h2 id="modalTitle">Code Generation</h2>
+            </div>
+            
+            <form id="promptForm">
+                <div class="form-group">
+                    <label id="promptLabel">Enter your prompt</label>
+                    <textarea 
+                        id="promptInput" 
+                        placeholder="Example: Create a function to calculate factorial in JavaScript"
+                        autofocus
+                    ></textarea>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn">
+                        <i class="fas fa-magic"></i> Generate
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+<script>
+let currentTool = '';
+
+document.getElementById('promptForm').addEventListener('submit', handlePromptSubmit);
+
+function openPromptModal(toolType) {
+  currentTool = toolType;
+
+  const modal = document.getElementById('promptModal');
+  const title = document.getElementById('modalTitle');
+  const icon = document.getElementById('modalIcon');
+  const label = document.getElementById('promptLabel');
+  const input = document.getElementById('promptInput');
+
+  switch (toolType) {
+    case 'CODE':
+      title.innerText = 'Code Generation';
+      icon.className = 'fas fa-code';
+      label.innerText = 'What code do you want to generate?';
+      input.placeholder = 'Example: Create a function to calculate factorial in JavaScript';
+      break;
+
+    case 'EMAIL':
+      title.innerText = 'Email Writing';
+      icon.className = 'fas fa-envelope';
+      label.innerText = 'Describe the email you want to write';
+      input.placeholder = 'Example: Write a professional follow-up email after an interview';
+      break;
+
+    case 'SUMMARIZE':
+      title.innerText = 'Text Summarization';
+      icon.className = 'fas fa-file-alt';
+      label.innerText = 'Paste the text you want to summarize';
+      input.placeholder = 'Paste your long text here...';
+      break;
+
+    case 'LINKEDIN':
+      title.innerText = 'LinkedIn Post';
+      icon.className = 'fab fa-linkedin';
+      label.innerText = 'What should the LinkedIn post be about?';
+      input.placeholder = 'Example: Write a LinkedIn post about AI in healthcare';
+      break;
+
+    case 'IMAGE':
+      title.innerText = 'Image Generation';
+      icon.className = 'fas fa-image';
+      label.innerText = 'Describe the image you want to generate';
+      input.placeholder = 'Example: A futuristic city with flying cars at sunset';
+      break;
+  }
+
+  modal.style.display = 'flex';
+  input.focus();
+}
+
+
+function closeModal() {
+  document.getElementById('promptModal').style.display = 'none';
+}
+
+async function handlePromptSubmit(e) {
+  e.preventDefault();
+
+  const prompt = document.getElementById('promptInput').value.trim();
+  if (!prompt) return alert('Enter a prompt');
+
+  closeModal();
+  document.getElementById('loadingIndicator').style.display = 'block';
+
+  if (currentTool === 'IMAGE') {
+    await generateImage(prompt);
+  } else {
+    await generateText(prompt);
+  }
+}
+
+function copyOutput() {
+  const outputContent = document.getElementById('outputContent');
+
+  if (!outputContent || !outputContent.innerText.trim()) {
+    alert('Nothing to copy');
+    return;
+  }
+
+  navigator.clipboard.writeText(outputContent.innerText)
+    .then(() => {
+      alert('Copied to clipboard ✅');
+    })
+    .catch(() => {
+      alert('Copy failed ❌');
+    });
+}
+
+function clearOutput() {
+  const outputContainer = document.getElementById('outputContainer');
+  const outputContent = document.getElementById('outputContent');
+
+  outputContent.innerHTML = '';
+  outputContainer.style.display = 'none';
+}
+
+async function generateText(prompt) {
+  try {
+    const res = await fetch('/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include', // 🔥 REQUIRED
+      body: JSON.stringify({ prompt })
+    });
+
+    const data = await res.json();
+    document.getElementById('loadingIndicator').style.display = 'none';
+
+    if (!res.ok) throw new Error(data.error);
+
+    document.getElementById('outputContent').innerText = data.result;
+    document.getElementById('outputContainer').style.display = 'block';
+
+  } catch (err) {
+    document.getElementById('loadingIndicator').style.display = 'none';
+    alert(err.message);
+  }
+}
+
+async function generateImage(prompt) {
+  try {
+    const res = await fetch('/api/generate-image', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt })
+    });
+
+    const data = await res.json();
+    document.getElementById('loadingIndicator').style.display = 'none';
+
+    document.getElementById('outputContent').innerHTML =
+      `<img src="${data.image}" style="max-width:100%">`;
+
+    document.getElementById('outputContainer').style.display = 'block';
+
+  } catch (err) {
+    document.getElementById('loadingIndicator').style.display = 'none';
+    alert(err.message);
+  }
+}
+</script>
+
+</body>
+</html>
