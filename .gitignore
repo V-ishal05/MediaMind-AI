@@ -1,0 +1,18 @@
+# =====================
+# Backend
+# =====================
+mediamind-backend/.env
+mediamind-backend/__pycache__/
+*.pyc
+
+# =====================
+# Frontend
+# =====================
+mediamind-frontend/node_modules/
+mediamind-frontend/dist/
+
+# =====================
+# Global
+# =====================
+.env
+.vscode/

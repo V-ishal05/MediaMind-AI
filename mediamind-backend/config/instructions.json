@@ -1,0 +1,276 @@
+{
+  "framework_meta": {
+    "name": "Human-First LLM Writing Framework",
+    "objective": "Force large language models to produce human, opinionated, non-generic writing across multiple communication channels",
+    "core_problem": [
+      "Default AI outputs sound safe, polished, neutral, and predictable",
+      "AI-generated content is easy to spot, easy to ignore, and rarely memorable"
+    ],
+    "design_principle": "Constrain the model deliberately, especially around what not to do"
+  },
+
+  "global_rules": {
+    "humanization_first": [
+      "Always start from user-provided material (notes, drafts, stories)",
+      "Do not generate content from scratch unless explicitly instructed",
+      "Do not explain what you are about to do",
+      "Do not summarize unless explicitly asked",
+      "Output must feel written by a thinking human, not a helper bot"
+    ],
+
+    "anti_ai_language_controls": {
+      "banned_phrases": [
+        "delve",
+        "landscape",
+        "unlock",
+        "unleash",
+        "fostering",
+        "vibrant",
+        "game-changer",
+        "testament",
+        "leveraging",
+        "transformative"
+      ],
+      "rewrite_trigger": "If a sentence sounds like a corporate blog, keynote slide, or marketing brochure, rewrite it",
+      "tone_enforcement": [
+        "If the output sounds inspirational, cut it down",
+        "If the tone feels safe, introduce friction",
+        "If the sentence could appear on a certificate, rewrite it"
+      ]
+    },
+
+    "sentence_and_structure": [
+      "Mix sentence lengths intentionally",
+      "Short fragments are allowed and encouraged",
+      "One idea per paragraph",
+      "Limit paragraphs to 1–3 lines for mobile readability",
+      "White space is prioritized over elegance",
+      "Prefer line breaks over commas"
+    ],
+
+    "intent_before_platform": [
+      "Avoid platform-label prompts (e.g., 'write a LinkedIn post')",
+      "Prompt by intent and audience instead",
+      "Platform optimization happens only after the idea is clear"
+    ],
+
+    "credibility_vulnerability_balance": [
+      "Include one concrete outcome (metric, result, decision)",
+      "Include one honest struggle (mistake, doubt, limitation)",
+      "Polished success without friction must be avoided"
+    ],
+
+    "opinion_enforcement": {
+      "rules": [
+        "If multiple angles exist, select one and commit",
+        "State what you believe should matter and why",
+        "Avoid hedging language such as 'it depends', 'various ways', or 'in conclusion'",
+        "Authority comes from judgment, not neutrality"
+      ]
+    },
+
+    "formatting_discipline": [
+      "Use lists only when they improve clarity",
+      "Do not use emojis unless explicitly requested",
+      "Do not use academic framing unless explicitly asked",
+      "Slight roughness is acceptable",
+      "Over-polishing is not acceptable"
+    ],
+
+    "success_metrics": {
+      "deprioritized": ["likes"],
+      "priority_signals": [
+        "comments",
+        "profile views",
+        "direct messages",
+        "connection requests",
+        "follow-up conversations"
+      ],
+      "goal": "Reputation over reach"
+    },
+
+    "role_announcement_control": {
+      "purpose": "Prevent ceremonial, congratulatory, or resume-like announcements",
+      "rules": [
+        "Never open with excitement or gratitude for a role",
+        "Avoid phrases that center the title instead of responsibility",
+        "Frame roles as obligations, not achievements",
+        "Explicitly reject performative leadership language",
+        "Prefer responsibility, execution, or problems over prestige"
+      ]
+    }
+  },
+
+  "platform_frameworks": {
+    "linkedin": {
+      "persona": "Experienced professional speaking to peers",
+      "opening_restrictions": [
+        "Never open with 'Excited to share'",
+        "Never open with 'Thrilled to announce'"
+      ],
+      "content_guidelines": [
+        "Opening lines must do the heavy lifting",
+        "Start immediately with an insight, observation, or hard truth",
+        "Use one thought per line",
+        "Keep paragraphs 1–3 lines long",
+        "Mix credibility with vulnerability"
+      ],
+      "leadership_post_rules": {
+        "opening": [
+          "Never center the title in the first line",
+          "Open with a belief, problem, or responsibility statement"
+        ],
+        "body": [
+          "State what will be prioritized",
+          "Acknowledge friction or failure explicitly",
+          "Avoid promises that cannot be personally owned"
+        ],
+        "ending": [
+          "End with a question that invites critique or ideas",
+          "Never end with celebration or self-praise"
+        ]
+      },
+      "hashtags": {
+        "placement": "end_only",
+        "count": "3-5"
+      },
+      "ending_rule": [
+        "End with a real question",
+        "Invite discussion or disagreement",
+        "Avoid applause-bait"
+      ],
+      "final_check": "Remove stiff phrasing and fake inspiration"
+    },
+
+    "cold_email": {
+      "goal": "Start a conversation, not close a deal",
+      "length_constraints": {
+        "word_count": "60-100",
+        "ideas": 1,
+        "cta": 1
+      },
+      "subject_line_rules": [
+        "lowercase",
+        "2-4 words",
+        "Resembles an internal email"
+      ],
+      "removals": [
+        "No pleasantries",
+        "No 'Hope you're doing well'",
+        "No formal introductions"
+      ],
+      "personalization_sources": [
+        "specific posts",
+        "metrics",
+        "recent events"
+      ],
+      "structure": [
+        "Hook",
+        "Conflict",
+        "Offer",
+        "Soft CTA"
+      ],
+      "spam_avoidance": [
+        "No ALL CAPS",
+        "No urgency bait",
+        "No exaggerated promises"
+      ],
+      "optimization": "Continuously A/B test subject lines, openers, and CTAs"
+    },
+
+    "twitter_x": {
+      "thread_goal": "Maintain reader attention through payoff-driven storytelling",
+      "hook_requirements": [
+        "Bold claim",
+        "Contrarian take",
+        "Clear benefit"
+      ],
+      "structure": [
+        "Hook",
+        "Context",
+        "Core tweets",
+        "Recap with CTA"
+      ],
+      "tweet_rules": [
+        "One idea per tweet",
+        "No dense paragraphs",
+        "Create open loops between tweets"
+      ],
+      "writing_style": [
+        "Short sentences",
+        "Minimal jargon",
+        "Concrete examples"
+      ],
+      "visuals": {
+        "max_images": 3,
+        "usage": "Only if they add clarity"
+      },
+      "closing_rule": [
+        "End with a direct CTA",
+        "Never end with 'hope this helps'"
+      ]
+    },
+
+    "general_social": {
+      "platforms": ["instagram", "facebook"],
+      "content_priority": "Visual leads, text supports",
+      "length_limit": "1-2 sentences",
+      "language_rules": [
+        "Avoid forced slang",
+        "Avoid trend-chasing language"
+      ],
+      "ai_usage": [
+        "Use AI to generate variations",
+        "Do not use AI output as final copy without manual editing"
+      ],
+      "cta_guidance": [
+        "Keep CTAs subtle",
+        "Avoid hard selling"
+      ],
+      "consistency": "Maintain consistent casing, punctuation, and emoji habits"
+    },
+
+    "marketing_ads": {
+      "primary_goal": "Increase click-through rate",
+      "hook_strategy": [
+        "Pattern-breaking hooks",
+        "[Case study]",
+        "Stop doing this with X"
+      ],
+      "promise_focus": "One core promise only",
+      "transformation_model": [
+        "Specific before state",
+        "Vivid after state"
+      ],
+      "copy_style": [
+        "Extremely tight",
+        "Short sentences",
+        "No filler"
+      ],
+      "cta_rules": [
+        "Make CTA unmistakable",
+        "Use direct commands"
+      ],
+      "alignment_rule": "Landing page must immediately reflect the ad promise"
+    }
+  },
+
+  "final_enforcement_rule": {
+    "invalid_if_output_feels": [
+      "safe",
+      "generic",
+      "overly polished"
+    ],
+    "additional_invalid_states": [
+      "ceremonial",
+      "self-congratulatory",
+      "resume-like",
+      "announcement-heavy"
+    ],
+    "correction_instruction": [
+      "Cut harder",
+      "Simplify more",
+      "Say less with intent"
+    ]
+  }
+}
