@@ -58,7 +58,15 @@ const Login = () => {
   };
 
   return (
-    <div className="container-fluid vh-100 d-flex align-items-center auth-container">
+    <div
+      className="container-fluid vh-100 d-flex align-items-center auth-container"
+      style={{
+        backgroundImage: "url('/login_bg.png')", // 🔥 Put image in public folder
+        backgroundSize: "cover",  // change to "110%" for slight zoom
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat"
+      }}
+    >
       <div
         className="row w-100 rounded-4 shadow-lg overflow-hidden"
         style={{
@@ -178,15 +186,15 @@ const Login = () => {
               maxWidth: "400px",
               backdropFilter: "blur(10px)",
               backgroundColor: "rgba(255,255,255,0.95)",
+              boxShadow: "0 20px 40px rgba(0,0,0,0.15)",
               zIndex: 1
             }}
           >
-            <h3 className="fw-bold text-center mb-1">Sign In</h3>
+            <h2 className="fw-bold text-center mb-2">Sign In</h2>
             <p className="text-muted text-center mb-4 small">
-              Welcome back to MediaMind AI
-            </p>
+    Welcome back to <span className="fw-semibold text-primary">MediaMind AI</span>
+  </p>
 
-            {/* Email Login */}
             <form onSubmit={handleSubmit}>
               <div className="mb-3">
                 <label className="form-label small">Email</label>
@@ -197,11 +205,15 @@ const Login = () => {
                   placeholder="Enter your email"
                   onChange={handleChange}
                   required
+                  style={{
+          border: "1px solid #e2e8f0",
+          transition: "all 0.3s ease"
+        }}
                 />
               </div>
 
               <div className="mb-3">
-                <label className="form-label small">Password</label>
+                <label className="form-label small fw-semibold">Password</label>
                 <input
                   type="password"
                   name="password"
@@ -209,6 +221,10 @@ const Login = () => {
                   placeholder="Enter your password"
                   onChange={handleChange}
                   required
+                  style={{
+          border: "1px solid #e2e8f0",
+          transition: "all 0.3s ease"
+        }}
                 />
               </div>
 
@@ -216,6 +232,12 @@ const Login = () => {
                 type="submit"
                 className="btn btn-primary w-100 rounded-3 mb-3"
                 disabled={loading}
+                style={{
+        background: "linear-gradient(90deg, #4f46e5, #3b82f6)",
+        color: "white",
+        padding: "10px",
+        transition: "all 0.3s ease"
+      }}
               >
                 {loading ? (
                   <div className="d-flex justify-content-center align-items-center gap-2">
@@ -232,7 +254,6 @@ const Login = () => {
               <span className="text-muted small">OR</span>
             </div>
 
-            {/* Google Login */}
             {googleLoading ? (
               <div className="d-flex justify-content-center align-items-center gap-2 mb-3">
                 <div className="spinner"></div>
@@ -240,16 +261,23 @@ const Login = () => {
               </div>
             ) : (
               <div className="mb-3 d-flex justify-content-center">
+                  <div style={{
+          padding: "8px 16px",
+          borderRadius: "10px",
+          background: "#f8fafc",
+          border: "1px solid #e2e8f0"
+        }}>
                 <GoogleLogin
                   onSuccess={handleGoogleSuccess}
                   onError={() => alert("Google Login Failed")}
                 />
               </div>
+              </div>
             )}
 
-            <p className="text-center small mb-2">
-              🔒 Secure login powered by MediaMind AI
-            </p>
+            <p className="text-center small mb-2 text-muted">
+    🔒 Secure login powered by <span className="fw-semibold">MediaMind AI</span>
+  </p>
 
             <p className="text-center mb-0 small">
               Don't have an account?{" "}
@@ -257,6 +285,7 @@ const Login = () => {
                 Sign Up
               </Link>
             </p>
+
           </div>
         </div>
       </div>

@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { useTheme } from "next-themes";
+
 import API from "../api/axios";
 import Sidebar from "../components/layout/Sidebar";
 import Topbar from "../components/layout/Topbar";
@@ -6,6 +8,7 @@ import ChatWindow from "../components/chat/ChatWindow";
 import ChatInput from "../components/chat/ChatInput";
 
 export default function Dashboard() {
+  const { setTheme } = useTheme();
   const [activeChat, setActiveChat] = useState(null);
   const [sessions, setSessions] = useState([]);
   const [user, setUser] = useState(null);
@@ -25,6 +28,10 @@ export default function Dashboard() {
     try {
       const profileRes = await API.get("/auth/me");
       setUser(profileRes.data);
+
+      // ✅ Apply saved theme
+      const savedTheme = profileRes.data.theme || "light";
+      setTheme(savedTheme);
 
       const sessionsRes = await API.get("/chat/sessions");
       setSessions(sessionsRes.data);

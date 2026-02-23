@@ -65,7 +65,7 @@ export default function Sidebar({
   return (
     <div className="sidebar d-flex flex-column">
 
-      {/* ================= TOP ================= */}
+      {/* TOP */}
       <div className="p-4">
         <h5 className="fw-bold mb-3">MediaMind AI</h5>
 
@@ -85,9 +85,10 @@ export default function Sidebar({
         </button>
       </div>
 
-      {/* ================= SESSIONS ================= */}
+      {/* SESSIONS */}
       <div className="flex-grow-1 px-3 overflow-auto">
-        <small className="text-muted">Recent Chats</small>
+        <div className="sidebar-section-title">Recent Chats</div>
+
 
         {sessions.map((session) => (
           <div
@@ -113,14 +114,14 @@ export default function Sidebar({
             ) : (
               <div className="d-flex justify-content-between align-items-center">
                 <span
-  className="session-title"
-  onClick={() => {
-    setMessages([]);
-    setActiveChat(session._id);
-  }}
->
-  {session.title}
-</span>
+                  className="session-title"
+                  onClick={() => {
+                    setMessages([]);
+                    setActiveChat(session._id);
+                  }}
+                >
+                  {session.title}
+                </span>
 
                 <div className="d-flex gap-2">
                   <Pencil
@@ -143,24 +144,13 @@ export default function Sidebar({
         ))}
       </div>
 
-      {/* ================= BOTTOM ================= */}
+      {/* BOTTOM */}
       <div className="p-4 border-top">
         <div
           className="sidebar-link mb-2"
           onClick={() => navigate("/settings")}
         >
           <Settings size={16} /> Settings
-        </div>
-
-        <div
-          className="sidebar-link mb-2"
-          onClick={() => {
-            setActiveChat(null);
-            setMessages([]);
-            navigate("/analytics");
-          }}
-        >
-          📊 Analytics
         </div>
 
         <div

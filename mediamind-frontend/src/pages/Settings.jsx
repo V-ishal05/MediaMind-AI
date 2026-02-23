@@ -1,22 +1,39 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useTheme } from "next-themes";
 import { ArrowLeft, Sun, Moon } from "lucide-react";
 import API from "../api/axios";
 
 export default function Settings() {
   const navigate = useNavigate();
-  const { theme, setTheme } = useTheme();
 
   const [mounted, setMounted] = useState(false);
   const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  // Prevent hydration mismatch (important for next-themes)
+  const [theme, setTheme] = useState("light");
+
+  // 🔥 MANUAL THEME STATE
+  // const [theme, setTheme] = useState(
+  //   localStorage.getItem("theme") || "light"
+  // );
+
+  // // Apply theme to <html>
+  // useEffect(() => {
+  //   document.documentElement.classList.remove("light", "dark");
+  //   document.documentElement.classList.add(theme);
+  //   localStorage.setItem("theme", theme);
+  // }, [theme]);
+
   useEffect(() => {
     setMounted(true);
   }, []);
 
   useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      navigate("/");
+      return;
+    }
     fetchProfile();
   }, []);
 
@@ -24,124 +41,147 @@ export default function Settings() {
     try {
       const res = await API.get("/auth/me");
       setUser(res.data);
+
+      // 🔥 Load theme from backend
+      const userTheme = res.data.theme || "light";
+      setTheme(userTheme);
+
+      document.documentElement.classList.remove("light", "dark");
+      document.documentElement.classList.add(userTheme);
+
     } catch (error) {
-      console.error("Profile error:", error);
+
+      if (error.response?.status === 401) {
+        localStorage.removeItem("token");
+        navigate("/");
+      }
+    } finally {
+      setLoading(false);
     }
   };
 
   if (!mounted) return null;
-  if (!user) return <div className="p-5">Loading...</div>;
+  if (loading) return <div className="p-5">Loading...</div>;
+  if (!user) return null;
 
   return (
-    <div
-      className="p-5"
-      style={{
-        minHeight: "100vh",
-        background: "var(--settings-bg, transparent)",
-      }}
-    >
-      {/* ================= HEADER ================= */}
-      <div className="d-flex align-items-center mb-4">
+    <div className="settings-page">
+
+      {/* HEADER */}
+      <div className="settings-header">
         <button
-          className="btn btn-light me-3 shadow-sm"
-          onClick={() => navigate("/dashboard")}
+          className="back-btn-modern"
+          onClick={() => navigate("/Dashboard")}
         >
-          <ArrowLeft size={16} className="me-2" />
+          <ArrowLeft size={16} />
           Back
         </button>
 
-        <h2 className="m-0">Account Settings</h2>
+        <h2 className="settings-title">Account Settings</h2>
       </div>
 
       <div className="row">
 
-        {/* ================= PROFILE CARD ================= */}
+        {/* PROFILE CARD */}
         <div className="col-md-6 mb-4">
-          <div
-            className="card p-4 shadow-sm border-0"
-            style={{
-              borderRadius: "20px",
-              backdropFilter: "blur(20px)",
-            }}
-          >
-            <h5 className="mb-4">Profile Information</h5>
+          <div className="settings-card p-4 h-100">
+            <h5 className="section-heading">Profile Information</h5>
 
-            <div className="d-flex align-items-center">
-              <img
-                src={
-                  user.profile_picture ||
-                  `https://ui-avatars.com/api/?name=${user.name}`
-                }
-                alt="profile"
-                width="90"
-                height="90"
-                style={{
-                  borderRadius: "50%",
-                  marginRight: "20px",
-                  objectFit: "cover",
-                }}
-              />
+            <div className="profile-box">
+              <div className="profile-avatar">
+                <img
+                  src={
+                    user.profile_picture ||
+                    `https://ui-avatars.com/api/?name=${user.name}`
+                  }
+                  alt="profile"
+                />
+              </div>
 
               <div>
-                <h6 className="mb-1">{user.name}</h6>
-                <p className="text-muted mb-1">{user.email}</p>
-                <small className="text-muted">
-                  Member since: {new Date().getFullYear()}
-                </small>
+                <h5 className="mb-1">{user.name}</h5>
+                <p className="muted-text">{user.email}</p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* ================= APPEARANCE CARD ================= */}
+        {/* APPEARANCE CARD */}
+        <div className="col-md-6 mb-4">
+          <div className="settings-card p-4 h-100">
+            <h5 className="section-heading">Appearance</h5>
+
+            <div className="theme-toggle">
+              <button
+                className={`theme-btn ${theme === "light" ? "active-theme" : ""
+                  }`}
+                onClick={async () => {
+                  setTheme("light");
+
+                  document.documentElement.classList.remove("light", "dark");
+                  document.documentElement.classList.add("light");
+
+                  await API.put("/auth/theme", { theme: "light" });
+                }}
+              >
+                <Sun size={16} />
+                Light
+              </button>
+
+              <button
+                className={`theme-btn ${theme === "dark" ? "active-theme" : ""
+                  }`}
+                onClick={async () => {
+                  setTheme("dark");
+
+                  document.documentElement.classList.remove("light", "dark");
+                  document.documentElement.classList.add("dark");
+
+                  await API.put("/auth/theme", { theme: "dark" });
+                }}
+              >
+                <Moon size={16} />
+                Dark
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* ANALYTICS CARD */}
         <div className="col-md-6 mb-4">
           <div
-            className="card p-4 shadow-sm border-0"
-            style={{
-              borderRadius: "20px",
-              backdropFilter: "blur(20px)",
-            }}
+            className="settings-card p-4 h-100 clickable-card"
+            onClick={() => navigate("/settings/analytics")}
           >
-            <h5 className="mb-4">Appearance</h5>
-
-            <div className="d-flex gap-3">
-
-              {/* Light Mode */}
-              <button
-                className={`btn ${
-                  theme === "light"
-                    ? "btn-primary"
-                    : "btn-outline-primary"
-                }`}
-                onClick={() => setTheme("light")}
-              >
-                <Sun size={16} className="me-2" />
-                Light Mode
-              </button>
-
-              {/* Dark Mode */}
-              <button
-                className={`btn ${
-                  theme === "dark"
-                    ? "btn-dark"
-                    : "btn-outline-dark"
-                }`}
-                onClick={() => setTheme("dark")}
-              >
-                <Moon size={16} className="me-2" />
-                Dark Mode
-              </button>
-
+            <div className="card-flex">
+              <div>
+                <h5>Analytics</h5>
+                <p className="muted-text">View chat statistics</p>
+              </div>
+              <span className="arrow">→</span>
             </div>
+          </div>
+        </div>
 
-            <p className="text-muted mt-3">
-              Theme preference is saved automatically.
-            </p>
+        {/* ABOUT CARD */}
+        <div className="col-md-6 mb-4">
+          <div
+            className="settings-card p-4 h-100 clickable-card"
+            onClick={() => navigate("/settings/about")}
+          >
+            <div className="card-flex">
+              <div>
+                <h5>About MediaMind</h5>
+                <p className="muted-text">
+                  Learn about this project
+                </p>
+              </div>
+              <span className="arrow">→</span>
+            </div>
           </div>
         </div>
 
       </div>
-
     </div>
   );
 }

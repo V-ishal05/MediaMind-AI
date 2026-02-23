@@ -38,7 +38,8 @@ def google_login(data: dict):
             "email": email,
             "profile_picture": picture,
             "auth_provider": "google",
-            "created_at": datetime.utcnow()
+            "created_at": datetime.utcnow(),
+            "theme": "light"  # default theme
         }
 
         result = users_collection.insert_one(user)
@@ -103,7 +104,8 @@ def register_user(data: dict):
         "date_of_birth": dob,
         "gender": gender,
         "auth_provider": "local",
-        "created_at": datetime.utcnow()
+        "created_at": datetime.utcnow(),
+        "theme": "light" 
     })
 
     return {"message": "Registration successful"}
@@ -155,5 +157,21 @@ def get_profile(current_user: dict = Depends(get_current_user)):
         "id": str(current_user["_id"]),
         "name": current_user.get("profile_name", ""),
         "email": current_user.get("email"),
-        "profile_picture": current_user.get("profile_picture", "")
+        "profile_picture": current_user.get("profile_picture", ""),
+        "theme": current_user.get("theme", "light")  
     }
+# ================= UPDATE THEME =================
+
+@router.put("/theme")
+def update_theme(data: dict, current_user: dict = Depends(get_current_user)):
+    theme = data.get("theme")
+
+    if theme not in ["light", "dark"]:
+        raise HTTPException(status_code=400, detail="Invalid theme")
+
+    users_collection.update_one(
+        {"_id": current_user["_id"]},
+        {"$set": {"theme": theme}}
+    )
+
+    return {"message": "Theme updated successfully"}

@@ -9,18 +9,12 @@ export default function ChatInput({
   setTone,
 }) {
   return (
-    <div
-      className="p-4"
-      style={{
-        borderTop: "1px solid #ECEFF5",
-        background: "#FFFFFF",
-      }}
-    >
+    <div className="chat-input-container p-4">
       <div className="d-flex gap-3 align-items-center flex-wrap">
 
         {/* Use Case */}
         <select
-          className="form-select"
+          className="form-select chat-select"
           style={{ maxWidth: "180px" }}
           value={useCase}
           onChange={(e) => setUseCase(e.target.value)}
@@ -33,9 +27,9 @@ export default function ChatInput({
           <option value="general">General Chat</option>
         </select>
 
-        {/* Tone Dropdown */}
+        {/* Tone */}
         <select
-          className="form-select"
+          className="form-select chat-select"
           style={{ maxWidth: "160px" }}
           value={tone}
           onChange={(e) => setTone(e.target.value)}
@@ -50,7 +44,7 @@ export default function ChatInput({
 
         {/* Input */}
         <input
-          className="form-control"
+          className="form-control chat-input"
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
           placeholder="Type your message..."
@@ -58,11 +52,11 @@ export default function ChatInput({
 
         {/* Send */}
         <button
-          className="btn btn-primary"
+          className="btn chat-send-btn"
           onClick={generateContent}
           disabled={loading}
         >
-          Send
+          {loading ? "Generating..." : "Send"}
         </button>
       </div>
     </div>

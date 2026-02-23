@@ -59,16 +59,28 @@ export default function Analytics() {
 
   const colors = ["#5DA9FF", "#7B61FF", "#22C55E", "#F59E0B"];
 
+  // ================= DARK MODE SUPPORT =================
+
+  const isDark = document.documentElement.classList.contains("dark");
+
+  const axisColor = isDark ? "#94A3B8" : "#475569";
+  const gridColor = isDark ? "#334155" : "#E5E7EB";
+
+  const tooltipStyle = {
+    backgroundColor: isDark ? "#1e293b" : "#ffffff",
+    border: "none",
+    borderRadius: "8px",
+    color: isDark ? "#f1f5f9" : "#111827",
+  };
+
   return (
-    <div
-      className="p-5"
-      style={{ background: "#F4F6FA", minHeight: "100vh" }}
-    >
+    <div className="analytics-page p-5">
+
       {/* ================= HEADER ================= */}
       <div className="d-flex align-items-center mb-4">
         <button
           className="btn btn-light me-3 shadow-sm"
-          onClick={() => navigate("/dashboard")}
+          onClick={() => navigate("/Settings")}
         >
           <ArrowLeft size={16} className="me-2" />
           Back
@@ -81,7 +93,7 @@ export default function Analytics() {
         {summaryChart.map((item, index) => (
           <div className="col-md-3" key={index}>
             <div className="card p-4 shadow-sm border-0">
-              <h6 className="text-muted">{item.name}</h6>
+              <h6 className="muted-text">{item.name}</h6>
               <h3>{item.value}</h3>
             </div>
           </div>
@@ -93,10 +105,10 @@ export default function Analytics() {
         <h5 className="mb-3">Messages (Last 7 Days)</h5>
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={messageTrend}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="date" />
-            <YAxis />
-            <Tooltip />
+            <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
+            <XAxis dataKey="date" stroke={axisColor} />
+            <YAxis stroke={axisColor} />
+            <Tooltip contentStyle={tooltipStyle} />
             <Line
               type="monotone"
               dataKey="messages"
@@ -112,10 +124,10 @@ export default function Analytics() {
         <h5 className="mb-3">Sessions Created (Last 7 Days)</h5>
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={sessionTrend}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="date" />
-            <YAxis />
-            <Tooltip />
+            <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
+            <XAxis dataKey="date" stroke={axisColor} />
+            <YAxis stroke={axisColor} />
+            <Tooltip contentStyle={tooltipStyle} />
             <Line
               type="monotone"
               dataKey="sessions"
@@ -131,20 +143,19 @@ export default function Analytics() {
         <h5 className="mb-3">Overall Breakdown</h5>
         <ResponsiveContainer width="100%" height={350}>
           <BarChart data={summaryChart}>
-            <XAxis dataKey="name" />
-            <YAxis />
-            <Tooltip />
+            <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
+            <XAxis dataKey="name" stroke={axisColor} />
+            <YAxis stroke={axisColor} />
+            <Tooltip contentStyle={tooltipStyle} />
             <Bar dataKey="value" radius={[8, 8, 0, 0]}>
               {summaryChart.map((entry, index) => (
-                <Cell
-                  key={`cell-${index}`}
-                  fill={colors[index]}
-                />
+                <Cell key={`cell-${index}`} fill={colors[index]} />
               ))}
             </Bar>
           </BarChart>
         </ResponsiveContainer>
       </div>
+
     </div>
   );
 }
