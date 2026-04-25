@@ -1,12 +1,10 @@
-print("🚀 test_db.py started")
+from pymongo import MongoClient
+import os
+from dotenv import load_dotenv
 
-from backend.database.db import db
+load_dotenv()
 
-try:
-    db.test.insert_one({"status": "MongoDB connected"})
-    print("✅ MongoDB connection SUCCESSFUL")
-except Exception as e:
-    print("❌ MongoDB connection FAILED")
-    print(e)
+client = MongoClient(os.getenv("MONGO_URI"))
+db = client["mediamind"]
 
-print("🏁 test_db.py finished")
+print(db.list_collection_names())
